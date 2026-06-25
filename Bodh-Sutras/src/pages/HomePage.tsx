@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import TodayCard from '../components/home/TodayCard';
 import ReflectionBox from '../components/home/ReflectionBox';
 import { getTodayCard } from '../utils/todayCard';
+import { updateCard } from '../utils/storage';
 import StreakBar from '../components/home/StreakBar';
 import { getStreak, markTodayDone } from '../utils/streak';
 import type { Card } from '../types/card';
@@ -32,7 +33,17 @@ export default function HomePage({ onVaultClick, onNewCardClick }: HomePageProps
   function handleEvolved() {
     setShowReflection(true);
   }
-  
+
+  function handleSaveReflection(reflection: string) {
+    if (!todayCard) return;
+    const updated = { ...todayCard, updatedReflection: reflection };
+    updateCard(updated);
+    setTodayCard(updated);
+    markTodayDone();
+    setStreak(getStreak());
+    setShowReflection(false);
+  }
+
   return (
     <div>
       <GreetingBar name="Yash" onVaultClick={onVaultClick} />
