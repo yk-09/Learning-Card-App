@@ -1,6 +1,7 @@
 import GreetingBar from '../components/home/GreetingBar';
 import { useState, useEffect } from 'react';
 import TodayCard from '../components/home/TodayCard';
+import ReflectionBox from '../components/home/ReflectionBox';
 import { getTodayCard } from '../utils/todayCard';
 import StreakBar from '../components/home/StreakBar';
 import { getStreak, markTodayDone } from '../utils/streak';
@@ -15,6 +16,7 @@ export default function HomePage({ onVaultClick, onNewCardClick }: HomePageProps
 
   const [todayCard, setTodayCard] = useState<Card | null>(null);
   const [streak, setStreak] = useState(0);
+  const [showReflection, setShowReflection] = useState(false);
 
   useEffect(() => {
     setTodayCard(getTodayCard());
@@ -24,6 +26,11 @@ export default function HomePage({ onVaultClick, onNewCardClick }: HomePageProps
   function handleAgree() {
     markTodayDone();
     setStreak(getStreak());
+    setShowReflection(false);
+  }
+
+  function handleEvolved() {
+    setShowReflection(true);
   }
   
   return (
@@ -32,11 +39,17 @@ export default function HomePage({ onVaultClick, onNewCardClick }: HomePageProps
       <StreakBar streak={streak} />
 
       {todayCard ? (
-        <TodayCard
-          card={todayCard}
-          onAgree={handleAgree}
-          onEvolved={handleEvolved}
-        />
+        <>
+          <TodayCard
+            card={todayCard}
+            onAgree={handleAgree}
+            onEvolved={handleEvolved}
+          />
+          <ReflectionBox
+            isOpen={showReflection}
+            onSave={handleSaveReflection}
+          />
+        </>
       ) : (
         <div>
           No cards yet. Create your first one below.
