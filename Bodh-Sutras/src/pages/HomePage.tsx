@@ -7,16 +7,14 @@ import { getTodayCard } from '../utils/todayCard';
 import { updateCard } from '../utils/storage';
 import { getStreak, markTodayDone } from '../utils/streak';
 import type { Card } from '../types/card';
+import { useNavigate } from 'react-router-dom';
 
-interface HomePageProps {
-  onVaultClick: () => void;
-  onNewCardClick: () => void;
-}
-
-export default function HomePage({ onVaultClick, onNewCardClick }: HomePageProps) {
+export default function HomePage() {
   const [todayCard, setTodayCard] = useState<Card | null>(null);
   const [showReflection, setShowReflection] = useState(false);
   const [streak, setStreak] = useState(0);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     setTodayCard(getTodayCard());
@@ -45,7 +43,7 @@ export default function HomePage({ onVaultClick, onNewCardClick }: HomePageProps
 
   return (
     <div style={{ maxWidth: 420, margin: '0 auto', padding: '1.5rem', fontFamily: 'var(--font-sans)' }}>
-      <GreetingBar name="Yash" onVaultClick={onVaultClick} />
+      <GreetingBar name="Yash" onVaultClick={() => navigate('/vault')} />
       <StreakBar streak={streak} />
 
       {todayCard ? (
@@ -70,7 +68,7 @@ export default function HomePage({ onVaultClick, onNewCardClick }: HomePageProps
       )}
 
       <button
-        onClick={onNewCardClick}
+        onClick={() => navigate('/create')}
         style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, border: '0.5px dashed var(--color-border-secondary)', borderRadius: 'var(--border-radius-md)', padding: '10px 16px', fontSize: 13, color: 'var(--color-text-secondary)', cursor: 'pointer', background: 'none', width: '100%', marginTop: '1rem' }}
       >
         + New card
