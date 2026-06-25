@@ -2,6 +2,8 @@ import GreetingBar from '../components/home/GreetingBar';
 import { useState, useEffect } from 'react';
 import TodayCard from '../components/home/TodayCard';
 import { getTodayCard } from '../utils/todayCard';
+import StreakBar from '../components/home/StreakBar';
+import { getStreak } from '../utils/streak';
 
 import type { Card } from '../types/card';
 
@@ -13,14 +15,17 @@ interface HomePageProps {
 export default function HomePage({ onVaultClick, onNewCardClick }: HomePageProps) {
 
   const [todayCard, setTodayCard] = useState<Card | null>(null);
+  const [streak, setStreak] = useState(0);
 
   useEffect(() => {
     setTodayCard(getTodayCard());
+    setStreak(getStreak());
   }, []);
   
   return (
     <div>
       <GreetingBar name="Yash" onVaultClick={onVaultClick} />
+      <StreakBar streak={streak} />
 
       {todayCard ? (
         <TodayCard
