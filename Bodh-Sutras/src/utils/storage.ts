@@ -15,3 +15,15 @@ export function saveCard(card: Card): void {
   cards.push(card);
   localStorage.setItem(KEY, JSON.stringify(cards));
 }
+
+export function updateCard(updated: Card): void {
+  const cards = getCards().map(c =>
+    c.id === updated.id ? updated : c
+  );
+  localStorage.setItem(KEY, JSON.stringify(cards));
+}
+
+export function deleteCard(id: string): void {
+  const cards = getCards().filter(c => c.id !== id);
+  localStorage.setItem(KEY, JSON.stringify(cards));
+}
