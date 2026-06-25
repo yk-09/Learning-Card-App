@@ -3,8 +3,7 @@ import { useState, useEffect } from 'react';
 import TodayCard from '../components/home/TodayCard';
 import { getTodayCard } from '../utils/todayCard';
 import StreakBar from '../components/home/StreakBar';
-import { getStreak } from '../utils/streak';
-
+import { getStreak, markTodayDone } from '../utils/streak';
 import type { Card } from '../types/card';
 
 interface HomePageProps {
@@ -21,6 +20,11 @@ export default function HomePage({ onVaultClick, onNewCardClick }: HomePageProps
     setTodayCard(getTodayCard());
     setStreak(getStreak());
   }, []);
+
+  function handleAgree() {
+    markTodayDone();
+    setStreak(getStreak());
+  }
   
   return (
     <div>
